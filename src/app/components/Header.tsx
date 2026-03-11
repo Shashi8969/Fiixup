@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Phone, Menu, X } from "lucide-react";
-import logo from "../../assets/logo.webp";
 import { NavLink, Link } from "react-router";
 
 export function Header() {
@@ -21,7 +20,7 @@ export function Header() {
 
           {/* Logo */}
           <Link to="/" className="flex items-center">
-            <img src={logo} alt="Fiixup" className="h-12 w-auto" />
+            <img src="/assets/logo.webp" alt="Fiixup" className="h-12 w-auto" />
           </Link>
 
           {/* Desktop Menu */}

@@ -1,5 +1,4 @@
-import { Wrench, Facebook, Twitter, Instagram } from 'lucide-react';
-import logo from '../../assets/logo.webp';
+import { Facebook, Twitter, Instagram } from 'lucide-react';
 import { Link } from 'react-router';
 
 export function Footer() {
@@ -8,7 +7,7 @@ export function Footer() {
       <div className="container mx-auto px-4">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
           <div>
-            <img src={logo} alt="fiixup" className="h-12 mb-4 brightness-0 invert" />
+            <img src="/assets/logo.webp" alt="fiixup" className="h-12 mb-4 brightness-0 invert" />
             <p className="text-sm">
               24/7 doorstep auto repair service for cars and bikes across Bangalore. Quality service at your convenience.
             </p>
@@ -39,15 +38,15 @@ export function Footer() {
           <div>
             <h4 className="font-semibold text-white mb-4">Connect</h4>
             <div className="flex gap-4 mb-4">
-              <a href="#" className="hover:text-blue-400 transition-colors">
+              <button className="hover:text-blue-400 transition-colors" aria-label="Facebook">
                 <Facebook className="w-6 h-6" />
-              </a>
-              <a href="#" className="hover:text-blue-400 transition-colors">
+              </button>
+              <button className="hover:text-blue-400 transition-colors" aria-label="Twitter">
                 <Twitter className="w-6 h-6" />
-              </a>
-              <a href="#" className="hover:text-blue-400 transition-colors">
+              </button>
+              <button className="hover:text-blue-400 transition-colors" aria-label="Instagram">
                 <Instagram className="w-6 h-6" />
-              </a>
+              </button>
             </div>
             <p className="text-sm">
               <strong>24/7 Support:</strong> +91 87227 77367<br />
