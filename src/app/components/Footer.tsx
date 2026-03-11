@@ -1,5 +1,5 @@
 import { Wrench, Facebook, Twitter, Instagram } from 'lucide-react';
-import logo from '../../assets/logo.png';
+import logo from '../../assets/logo.webp';
 import { Link } from 'react-router';
 
 export function Footer() {
