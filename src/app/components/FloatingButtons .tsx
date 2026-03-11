@@ -1,4 +1,4 @@
-import { Phone } from "lucide-react";
+import { Phone, MessageCircle } from "lucide-react";
 
 export function FloatingButtons() {
 
@@ -19,9 +19,7 @@ export function FloatingButtons() {
         {/* Pulse effect */}
         <span className="absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75 animate-ping"></span>
 
-        <img
-          src="https://cdn-icons-png.flaticon.com/512/733/733585.png"
-          alt="WhatsApp"
+        <MessageCircle
           className="w-5 h-5 relative"
         />
 
