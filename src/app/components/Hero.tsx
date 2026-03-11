@@ -40,7 +40,7 @@ export function Hero() {
             
             <div className="flex flex-wrap gap-4 pt-4">
               <Link 
-                to="/contact" 
+                to="/contact#contact-form" 
                 className="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold"
               >
                 Book Service Now

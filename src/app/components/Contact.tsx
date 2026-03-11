@@ -57,7 +57,7 @@ export function Contact() {
               </div>
             </div>
           </div>
-          
+          <section id="contact-form">
           <div className="bg-gray-50 p-8 rounded-xl">
             <h3 className="text-xl font-semibold mb-6">Book Doorstep Service</h3>
             <form className="space-y-4">
@@ -139,6 +139,7 @@ export function Contact() {
               </button>
             </form>
           </div>
+          </section>
         </div>
       </div>
     </section>

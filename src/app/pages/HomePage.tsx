@@ -5,7 +5,6 @@ import { About } from '../components/About';
 import { Blog } from '../components/Blog';
 import { Testimonials } from '../components/Testimonials';
 import { Contact } from '../components/Contact';
-
 export function HomePage() {
   return (
     <>
