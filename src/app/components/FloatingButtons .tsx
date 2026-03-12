@@ -2,7 +2,7 @@ import { Phone, MessageCircle } from "lucide-react";
 
 export function FloatingButtons() {
 
-  const phone = "918722777367";
+  const phone = "918197459732";
   const message = encodeURIComponent(
     "Hi Fiixup, I need roadside assistance for my vehicle in Bangalore."
   );
@@ -30,7 +30,7 @@ export function FloatingButtons() {
 
       {/* Call Button */}
       <a
-        href="tel:+918722777367"
+        href="tel:+918197459732"
         className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-blue-600 text-white px-4 py-3 rounded-full shadow-lg hover:bg-blue-700 transition"
       >
         {/* Pulse effect */}

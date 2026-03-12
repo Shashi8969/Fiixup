@@ -36,11 +36,11 @@ export function Header() {
           <div className="flex items-center gap-3">
 
             <a
-  href="tel:+918722777367"
+  href="tel:+918197459732"
   className="flex items-center gap-2 bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700 transition text-sm font-semibold"
 >
   <Phone className="w-4 h-4" />
-  <span className="hidden sm:inline">Call Now</span>
+  <span className="inline">Call Now</span>
 </a>
 
             <Link
@@ -69,14 +69,7 @@ export function Header() {
             <NavLink to="/about" className={navStyle} onClick={() => setMenuOpen(false)}>About</NavLink>
             <NavLink to="/blog" className={navStyle} onClick={() => setMenuOpen(false)}>Blog</NavLink>
             <NavLink to="/contact" className={navStyle} onClick={() => setMenuOpen(false)}>Contact</NavLink>
-
-          <a
-  href="tel:+918722777367"
-  className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-full shadow hover:bg-blue-700 transition text-sm font-semibold"
->
-  <Phone className="w-4 h-4" />
-  <span className="hidden sm:inline">Call Now</span>
-</a>
+          <NavLink to="/contact#contact-form" className={navStyle} onClick={() => setMenuOpen(false)}>  Scheduled Service </NavLink>
           </div>
         )}
 
