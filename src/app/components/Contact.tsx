@@ -17,12 +17,11 @@ if (!form.current) return;
 
 setLoading(true);
 
-emailjs
-.sendForm(
-"service_nolqb0e",
-"template_ptqqvo5",
-form.current,
-"YfZI5sWi2OIZmgcsn"
+emailjs.sendForm(
+  import.meta.env.VITE_EMAILJS_SERVICE_ID,
+  import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+  form.current,
+  import.meta.env.VITE_EMAILJS_PUBLIC_KEY
 )
 
 .then(() => {

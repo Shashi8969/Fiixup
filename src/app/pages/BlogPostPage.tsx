@@ -122,10 +122,10 @@ export function BlogPostPage() {
               </p>
               <div className="flex flex-wrap gap-4">
                 <a 
-                  href="tel:+919876543210"
+                  href="tel:+918197459732"
                   className="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition-colors font-semibold"
                 >
-                  Call Now: +91 98765 43210
+                  Call Now: +91 81974 59732
                 </a>
                 <Link 
                   to="/#contact"
