@@ -59,7 +59,7 @@ export function Hero() {
           <div className="relative">
             <div className="rounded-2xl overflow-hidden shadow-2xl h-150 w-full" >
               <ImageWithFallback
-                src="/assets/Car mechanic.webp"
+                src="/assets/Car_mechanic_700x1049.webp"
                 alt="Professional mechanic working on car"
                 className="w-full h-full object-cover"
               />
