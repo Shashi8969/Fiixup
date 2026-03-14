@@ -62,7 +62,6 @@ export function Hero() {
                 src="/assets/Car_mechanic_700x1049.webp"
                 alt="Professional mechanic working on car"
                 className="w-full h-full object-cover" fetchPriority='high'
-                rel='preload'
               />
             </div>
 
