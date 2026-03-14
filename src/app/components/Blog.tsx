@@ -28,6 +28,9 @@ export function Blog() {
                   src={post.image}
                   alt={post.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  loading='lazy'
+                  width="662"
+                  height="441"
                 />
                 <div className="absolute top-4 left-4">
                   <span className="bg-blue-600 text-white text-xs font-semibold px-3 py-1 rounded-full">
