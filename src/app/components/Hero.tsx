@@ -61,7 +61,8 @@ export function Hero() {
               <ImageWithFallback
                 src="/assets/Car_mechanic_700x1049.webp"
                 alt="Professional mechanic working on car"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover" fetchPriority='high'
+                
               />
             </div>
 
