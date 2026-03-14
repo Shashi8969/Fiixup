@@ -1,7 +1,7 @@
 import { SEO } from '../components/SEO';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 import { Calendar, User, Clock, ArrowLeft, Share2 } from 'lucide-react';
-import { blogPosts } from '../data/blogPosts';
+import blogPosts from '../data/blogPosts.json';
 import { useParams, Link, Navigate } from 'react-router';
 
 export function BlogPostPage() {

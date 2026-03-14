@@ -1,6 +1,6 @@
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { Calendar, ArrowRight } from 'lucide-react';
-import { blogPosts } from '../data/blogPosts';
+import blogPosts from '../data/blogPosts.json';
 import { Link } from 'react-router';
 
 export function Blog() {
