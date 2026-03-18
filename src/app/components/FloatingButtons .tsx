@@ -4,7 +4,7 @@ export function FloatingButtons() {
 
   const phone = "918197459732";
   const message = encodeURIComponent(
-    "Hi Fiixup, I need roadside assistance for my vehicle in Bangalore."
+    "Hi Fiixup, I need roadside assistance for my vehicle."
   );
 
   return (
