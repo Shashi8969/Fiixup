@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp, Phone, MapPin } from 'lucide-react';
 import { Link } from 'react-router';
-import { SEO } from '../components/SEO';
+import { SEO, faqSchema } from '../components/SEO';
 import cities from '../data/cities';
 
 const generalFaqCategories = [
@@ -56,15 +56,19 @@ const generalFaqCategories = [
 export default function FAQPage() {
   const [openItem, setOpenItem] = useState<string | null>(null);
   const toggle = (key: string) => setOpenItem(openItem === key ? null : key);
+  const allFaqs = generalFaqCategories.flatMap((cat) => cat.faqs);
+
 
   return (
     <>
+      
       <SEO
         title="FAQ — Doorstep Car & Bike Repair | Fiixup"
-        description="Frequently asked questions about Fiixup's doorstep auto repair service. Learn about booking, pricing, warranty, car & bike services across Bengaluru, Chennai, Hyderabad & Mumbai."
-        keywords="Fiixup FAQ, car repair FAQ, doorstep auto service questions, bike repair FAQ"
-        url="https://fiixup.in/faq"
+        description="Frequently asked questions about Fiixup's doorstep auto repair service."
+        url="/faq"
+        schema={faqSchema(allFaqs)}
       />
+      
 
       {/* ── Hero ── */}
       <section className="bg-gradient-to-br from-blue-50 to-blue-100 py-16 text-center">

@@ -15,16 +15,40 @@ export function BlogPostPage() {
   const relatedPosts = blogPosts
     .filter(p => p.id !== post.id && p.category === post.category)
     .slice(0, 3);
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    description: post.excerpt,
+    image: post.image,
+    author: {
+      '@type': 'Person',
+      name: post.author,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Fiixup',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://fiixup.in/assets/logo.webp',
+      },
+    },
+    datePublished: post.date,
+    url: `https://fiixup.in/blog/${post.id}`,
+  };
+  
 
   return (
     <>
       <SEO
         title={post.title}
         description={post.excerpt}
-        keywords={`${post.category}, car maintenance, bike care, auto repair tips`}
         image={post.image}
+        url={`/blog/${post.id}`}
         type="article"
+        schema={articleSchema}
       />
+      
       
       {/* Article Header */}
       <article className="bg-white">

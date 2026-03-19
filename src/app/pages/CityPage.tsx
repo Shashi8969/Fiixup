@@ -7,7 +7,7 @@ import { CityAbout } from "../components/city/CityAbout";
 import { CityServices } from "../components/city/CityServices";
 import { CityTestimonials } from "../components/city/CityTestimonials";
 import { CityContact } from "../components/city/CityContact";
-import { SEO } from "../components/SEO";
+import { SEO, localBusinessSchema, breadcrumbSchema, faqSchema } from '../components/SEO';
 import { ChevronDown, ChevronUp, Phone } from "lucide-react";
 
 export default function CityPage() {
@@ -26,9 +26,26 @@ export default function CityPage() {
         title={city.metaTitle}
         description={city.metaDescription}
         keywords={city.metaKeywords}
-        url={`https://fiixup.in/${city.slug}`}
+        url={`/${city.slug}`}
+        schema={[
+          // LocalBusiness — star ratings in Google search results
+          localBusinessSchema({
+            cityName: city.name,
+            phone: city.phone,
+            url: `/${city.slug}`,
+            areas: city.areas,
+          }),
+          // Breadcrumb — shows Home > Bengaluru in Google
+          breadcrumbSchema([
+            { name: 'Home', url: '/' },
+            { name: `Fiixup ${city.name}`, url: `/${city.slug}` },
+          ]),
+          // FAQ schema — city FAQs appear in "People Also Ask" on Google
+          faqSchema(
+            city.faqCategories.flatMap((cat) => cat.faqs)
+          ),
+        ]}
       />
-
       {/* Hero — city name, phone, areas */}
       <CityHero city={city} />
 

@@ -1,18 +1,3 @@
-// src/app/pages/ServiceDetailPage.tsx
-// Powers every service URL:
-// /services/car-general-repair
-// /services/car-brake-service
-// /services/car-oil-change
-// /services/car-engine-diagnostics
-// /services/car-ac-service
-// /services/car-battery-electrical
-// /services/bike-general-service
-// /services/bike-engine-repair
-// /services/bike-electrical-repair
-// /services/bike-brake-clutch
-// /services/bike-parts-replacement
-// /services/bike-regular-maintenance
-
 import { useParams, Navigate, Link } from 'react-router';
 import { useState } from 'react';
 import {
@@ -20,7 +5,7 @@ import {
   ArrowLeft, Clock, Shield, Award, Star, MapPin,
 } from 'lucide-react';
 import { getServiceBySlug, carServices, bikeServices } from '../data/services';
-import { SEO } from '../components/SEO';
+import { SEO, serviceSchema, breadcrumbSchema } from '../components/SEO';
 
 // ── Trusted brands per category ──
 const carBrands  = ['Maruti', 'Hyundai', 'Tata', 'Honda', 'Toyota', 'Kia', 'MG', 'Mahindra', 'Volkswagen', 'Skoda'];
@@ -55,9 +40,24 @@ export default function ServiceDetailPage() {
         title={service.metaTitle}
         description={service.metaDescription}
         keywords={service.metaKeywords}
-        url={`https://fiixup.in/services/${service.slug}`}
+        url={`/services/${service.slug}`}
+        schema={[
+          // Service schema — tells Google this is a bookable service
+          serviceSchema({
+            name: service.title,
+            description: service.description,
+            url: `/services/${service.slug}`,
+            price: service.price.replace('₹', ''),
+          }),
+          // Breadcrumb — shows Home > Services > Brake Service in Google
+          breadcrumbSchema([
+            { name: 'Home',     url: '/' },
+            { name: 'Services', url: '/services' },
+            { name: service.shortTitle, url: `/services/${service.slug}` },
+          ]),
+        ]}
       />
-
+      
       {/* ═══════════════════════════════════
           HERO
       ═══════════════════════════════════ */}

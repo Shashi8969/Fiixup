@@ -1,0 +1,12 @@
+# robots.txt — Fiixup
+# Place this file in the /public folder
+
+User-agent: *
+Allow: /
+
+# Block irrelevant paths
+Disallow: /not-found
+Disallow: /city/not-found
+
+# Sitemap location — tells Google exactly where to find all URLs
+Sitemap: https://fiixup.in/sitemap.xml

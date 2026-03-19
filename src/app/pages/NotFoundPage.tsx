@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { SEO } from "../components/SEO";
 
 export default function NotFoundPage() {
   const [mounted, setMounted] = useState(false);
@@ -14,6 +15,13 @@ export default function NotFoundPage() {
   };
 
   return (
+  <>
+    <SEO
+      title="404 — Page Not Found | Fiixup"
+      description="This page doesn't exist."
+      noindex={true}
+    />
+    
     <div className="min-h-screen bg-[#eef2fb] font-nunito flex flex-col items-center justify-center overflow-hidden px-6 py-10">
 
       {/* ── Main content ── */}
@@ -148,5 +156,6 @@ export default function NotFoundPage() {
         </p>
       </div>
     </div>
+    </>
   );
 }

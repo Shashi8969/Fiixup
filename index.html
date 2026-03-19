@@ -3,24 +3,102 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google-site-verification" content="3_W7lkxKJ5p5rLBijxuUV8Lmlfh3Wh5fgArV5t_HZ0Y" />
-  <link rel="icon" href="/favicon.ico" />
-  <title>Fiixup</title>
 
+  <!-- ── Preconnect to speed up external resources ── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+
+  <!-- ── Default title & meta — overridden per page by react-helmet-async ── -->
+  <title>Fiixup — 24/7 Doorstep Car & Bike Repair in India</title>
+  <meta name="description" content="India's trusted 24/7 doorstep car and bike repair service across Bengaluru, Chennai, Hyderabad & Mumbai. Certified technicians, honest pricing, 30-day warranty." />
+  <meta name="keywords" content="doorstep car repair, bike repair at home, mobile mechanic India, 24/7 auto repair, car service Bengaluru, bike repair Chennai" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Fiixup" />
+
+  <!-- ── Canonical — overridden per page by react-helmet-async ── -->
+  <link rel="canonical" href="https://fiixup.in" />
+
+  <!-- ── Sitemap hint ── -->
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+  <!-- ── Favicon set ── -->
+  <link rel="icon"             href="/favicon.ico" />
+  <link rel="icon"             href="/favicon-32x32.png" sizes="32x32" type="image/png" />
+  <link rel="icon"             href="/favicon-16x16.png" sizes="16x16" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <!-- ── Web app manifest ── -->
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1a56db" />
+
+  <!-- ── Open Graph defaults — overridden per page ── -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="Fiixup" />
+  <meta property="og:title"       content="Fiixup — 24/7 Doorstep Car & Bike Repair in India" />
+  <meta property="og:description" content="India's trusted 24/7 doorstep car and bike repair service across Bengaluru, Chennai, Hyderabad & Mumbai." />
+  <meta property="og:image"       content="https://fiixup.in/assets/og-image.webp" />
+  <meta property="og:url"         content="https://fiixup.in" />
+  <meta property="og:locale"      content="en_IN" />
+
+  <!-- ── Twitter Card defaults ── -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:site"        content="@fiixup" />
+  <meta name="twitter:title"       content="Fiixup — 24/7 Doorstep Car & Bike Repair in India" />
+  <meta name="twitter:description" content="India's trusted 24/7 doorstep car and bike repair service. Certified technicians at your doorstep." />
+  <meta name="twitter:image"       content="https://fiixup.in/assets/og-image.webp" />
+
+  <!-- ── Google Search Console verification ── -->
+  <meta name="google-site-verification" content="3_W7lkxKJ5p5rLBijxuUV8Lmlfh3Wh5fgArV5t_HZ0Y" />
+
+  <!-- ── Organisation JSON-LD schema — sitewide base schema ── -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "Fiixup",
+    "alternateName": "Fiixup Doorstep Auto Repair",
+    "description": "India's 24/7 doorstep car and bike repair service across Bengaluru, Chennai, Hyderabad and Mumbai.",
+    "url": "https://fiixup.in",
+    "logo": "https://fiixup.in/assets/logo.webp",
+    "image": "https://fiixup.in/assets/og-image.webp",
+    "telephone": "+918722777367",
+    "email": "support@fiixup.com",
+    "openingHours": "Mo-Su 00:00-24:00",
+    "priceRange": "₹₹",
+    "areaServed": [
+      { "@type": "City", "name": "Bengaluru" },
+      { "@type": "City", "name": "Chennai" },
+      { "@type": "City", "name": "Hyderabad" },
+      { "@type": "City", "name": "Mumbai" }
+    ],
+    "sameAs": [
+      "https://www.instagram.com/fiixup",
+      "https://www.facebook.com/fiixup",
+      "https://twitter.com/fiixup"
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "10000",
+      "bestRating": "5",
+      "worstRating": "1"
+    }
+  }
+  </script>
 </head>
 
 <body>
   <div id="root"></div>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=%VITE_GA_ID%"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', '%VITE_GA_ID%');
-    </script>
 
-  <!-- End Google tag (gtag.js) -->
+  <!-- Google Analytics — fires only after page loads -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=%VITE_GA_ID%"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', '%VITE_GA_ID%');
+  </script>
 
   <script type="module" src="/src/main.jsx"></script>
 </body>
