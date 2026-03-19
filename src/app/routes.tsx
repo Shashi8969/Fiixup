@@ -22,14 +22,16 @@ export const router = createBrowserRouter([
       { path: 'blog', Component: BlogPage },
       { path: 'blog/:id', Component: BlogPostPage },
       { path: 'contact', Component: ContactPage },
-      {
-        path: "city/:cityName",
-        element: (
-          <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
-            <CityPage />
-          </Suspense>
-        ),
-      },
+      { path: 'city/:cityName', Component: () => (
+        <Suspense fallback={<div className="text-center py-20">Loading...</div>}>
+          <CityPage />
+        </Suspense>
+      ) },
+      { path: ":cityName", Component: () => (
+        <Suspense fallback={<div className="text-center py-20">Loading...</div>}>
+          <CityPage />
+        </Suspense>
+      ) }, // Handle /bangalore, /mumbai, etc. as city pages
       { path: '*', Component: NotFoundPage }, // Fallback to NotFoundPage for unknown routes
     ],
   },

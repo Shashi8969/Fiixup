@@ -21,7 +21,7 @@ export default function CityPage() {
         title={city.metaTitle}
         description={city.metaDescription}
         keywords={city.metaKeywords}
-        url={`https://fiixup.in/city/${city.slug}`}
+        url={`https://fiixup.vercel.app/city/${city.slug}`}
       />
 
       {/* Hero - city-specific tagline, phone, areas */}
