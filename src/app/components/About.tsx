@@ -30,7 +30,7 @@ const highlights = [
 
 export function About() {
   return (
-    <section id="about" className="py-20 bg-gray-50">
+    <section id="about" className="py-12 bg-gray-50">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
 

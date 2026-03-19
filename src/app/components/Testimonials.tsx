@@ -39,7 +39,7 @@ const testimonials = [
 
 export function Testimonials() {
   return (
-    <section id="testimonials" className="py-20 bg-blue-50">
+    <section id="testimonials" className="py-12 bg-blue-50">
       <div className="container mx-auto px-4">
 
         {/* ── Heading ── */}
