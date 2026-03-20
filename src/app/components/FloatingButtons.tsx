@@ -1,25 +1,29 @@
-// src/app/components/city/CityFloatingButtons.tsx
-// Same as your FloatingButtons.tsx — just uses city phone/whatsapp
-import { Phone, MessageCircle } from "lucide-react";
-import type { CityData } from "../../data/cities";
+import { Phone, MessageCircle } from 'lucide-react';
+import type { CityData } from '../types';
+import { MAIN_PHONE, WHATSAPP_NUMBER } from '../lib';
 
 interface Props {
-  city: CityData;
+  city?: CityData; 
 }
 
-export function CityFloatingButtons({ city }: Props) {
+export function FloatingButtons({ city }: Props) {
+  const phone     = city ? city.phone      : `+${MAIN_PHONE}`;
+  const whatsapp  = city ? city.whatsapp   : WHATSAPP_NUMBER;
+  const cityLabel = city ? city.name       : '';
+
   const message = encodeURIComponent(
-    `Hi Fiixup, I need roadside assistance for my vehicle in ${city.name}.`
+    `Hi Fiixup, I need roadside assistance for my vehicle${cityLabel ? ` in ${cityLabel}` : ''}.`
   );
 
   return (
     <>
       {/* WhatsApp */}
       <a
-        href={`https://wa.me/${city.whatsapp}?text=${message}`}
+        href={`https://wa.me/${whatsapp}?text=${message}`}
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-6 left-6 z-50 flex items-center gap-2 bg-green-500 text-white px-4 py-3 rounded-full shadow-lg hover:bg-green-600 transition"
+        aria-label="Chat on WhatsApp"
       >
         <span className="absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75 animate-ping" />
         <MessageCircle className="w-5 h-5 relative" />
@@ -28,8 +32,9 @@ export function CityFloatingButtons({ city }: Props) {
 
       {/* Call */}
       <a
-        href={`tel:${city.phone}`}
+        href={`tel:${phone}`}
         className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-blue-600 text-white px-4 py-3 rounded-full shadow-lg hover:bg-blue-700 transition"
+        aria-label="Call now"
       >
         <span className="absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75 animate-ping" />
         <Phone className="w-5 h-5 relative" />

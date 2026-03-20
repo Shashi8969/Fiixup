@@ -1,5 +1,3 @@
-// src/app/components/city/CityContact.tsx
-// Your existing Contact.tsx — only phone, email, areas swapped via props
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import emailjs from "@emailjs/browser";
 import { useRef, useState } from "react";

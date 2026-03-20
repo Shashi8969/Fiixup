@@ -1,11 +1,23 @@
-// src/app/pages/FAQPage.tsx
+// ─────────────────────────────────────────────────────────────────────────────
+//  src/app/pages/FAQPage.tsx  (optimized)
+//
+//  Changes:
+//  - Uses shared AccordionItem component (eliminates duplicate accordion JSX)
+//  - Uses useAccordion hook (eliminates duplicate state)
+//  - Uses PageHero and CTASection shared components
+// ─────────────────────────────────────────────────────────────────────────────
+
 import { useState } from 'react';
-import { ChevronDown, ChevronUp, Phone, MapPin } from 'lucide-react';
+import { Phone, MapPin } from 'lucide-react';
 import { Link } from 'react-router';
 import { SEO, faqSchema } from '../components/SEO';
+import { AccordionItem, PageHero, CTASection } from '../components/shared';
+import { useAccordion } from '../hooks';
 import cities from '../data/cities';
+import type { FAQCategory } from '../types';
+import { MAIN_PHONE, MAIN_PHONE_DISPLAY } from '../lib';
 
-const generalFaqCategories = [
+const generalFaqCategories: FAQCategory[] = [
   {
     category: 'General',
     faqs: [
@@ -54,35 +66,24 @@ const generalFaqCategories = [
 ];
 
 export default function FAQPage() {
-  const [openItem, setOpenItem] = useState<string | null>(null);
-  const toggle = (key: string) => setOpenItem(openItem === key ? null : key);
+  const { toggle, isOpen } = useAccordion<string>();
   const allFaqs = generalFaqCategories.flatMap((cat) => cat.faqs);
-
 
   return (
     <>
-      
       <SEO
         title="FAQ — Doorstep Car & Bike Repair | Fiixup"
         description="Frequently asked questions about Fiixup's doorstep auto repair service."
         url="/faq"
         schema={faqSchema(allFaqs)}
       />
-      
 
-      {/* ── Hero ── */}
-      <section className="bg-gradient-to-br from-blue-50 to-blue-100 py-16 text-center">
-        <div className="container mx-auto px-4">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Frequently Asked Questions
-          </h1>
-          <p className="text-lg text-gray-700 max-w-2xl mx-auto">
-            Everything you need to know about Fiixup's doorstep car and bike repair service.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="Frequently Asked Questions"
+        subtitle="Everything you need to know about Fiixup's doorstep car and bike repair service."
+      />
 
-      {/* ── City-specific FAQ links ── */}
+      {/* City-specific FAQ links */}
       <section className="py-10 bg-white border-b border-gray-100">
         <div className="container mx-auto px-4">
           <p className="text-center text-gray-600 font-semibold mb-6 flex items-center justify-center gap-2">
@@ -104,13 +105,10 @@ export default function FAQPage() {
         </div>
       </section>
 
-      {/* ── General FAQ Sections ── */}
+      {/* General FAQ sections */}
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4 max-w-3xl">
-
-          <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">
-            General FAQs
-          </h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">General FAQs</h2>
 
           {generalFaqCategories.map((cat) => (
             <div key={cat.category} className="mb-10">
@@ -121,25 +119,13 @@ export default function FAQPage() {
                 {cat.faqs.map((faq, i) => {
                   const key = `${cat.category}-${i}`;
                   return (
-                    <div
+                    <AccordionItem
                       key={key}
-                      className="border border-gray-200 rounded-xl overflow-hidden"
-                    >
-                      <button
-                        onClick={() => toggle(key)}
-                        className="w-full flex items-center justify-between p-5 text-left font-semibold text-gray-900 hover:bg-gray-50 transition-colors"
-                      >
-                        <span>{faq.q}</span>
-                        {openItem === key
-                          ? <ChevronUp className="w-5 h-5 text-blue-600 flex-shrink-0" />
-                          : <ChevronDown className="w-5 h-5 text-gray-400 flex-shrink-0" />}
-                      </button>
-                      {openItem === key && (
-                        <div className="px-5 pb-5 pt-3 text-gray-600 leading-relaxed border-t border-gray-100">
-                          {faq.a}
-                        </div>
-                      )}
-                    </div>
+                      question={faq.q}
+                      answer={faq.a}
+                      isOpen={isOpen(key)}
+                      onToggle={() => toggle(key)}
+                    />
                   );
                 })}
               </div>
@@ -148,29 +134,14 @@ export default function FAQPage() {
         </div>
       </section>
 
-      {/* ── CTA ── */}
-      <section className="py-16 bg-blue-600 text-white text-center">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-4">Still Have Questions?</h2>
-          <p className="text-blue-100 mb-8 text-lg">
-            Our team is available 24/7 to answer any questions you have.
-          </p>
-          <div className="flex flex-wrap gap-4 justify-center">
-            <Link
-              to="/contact"
-              className="bg-white text-blue-600 px-8 py-3 rounded-lg font-bold hover:bg-blue-50 transition-colors"
-            >
-              Contact Us
-            </Link>
-            <a
-              href="tel:+918722777367"
-              className="bg-red-500 text-white px-8 py-3 rounded-lg font-bold hover:bg-red-600 transition-colors flex items-center gap-2"
-            >
-              <Phone className="w-4 h-4" /> +91 87227 77367
-            </a>
-          </div>
-        </div>
-      </section>
+      <CTASection
+        heading="Still Have Questions?"
+        subtext="Our team is available 24/7 to answer any questions you have."
+        primaryLabel="Contact Us"
+        primaryTo="/contact"
+        phone={MAIN_PHONE}
+        bgClass="bg-blue-600"
+      />
     </>
   );
 }
