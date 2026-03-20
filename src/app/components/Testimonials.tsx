@@ -1,9 +1,3 @@
-// ─────────────────────────────────────────────────────────────────────────────
-//  src/app/components/Testimonials.tsx  (optimized)
-//
-//  Changes: uses shared TestimonialCard, StarRating, SectionHeading
-// ─────────────────────────────────────────────────────────────────────────────
-
 import { Star } from 'lucide-react';
 import { TestimonialCard, SectionHeading } from './shared';
 
