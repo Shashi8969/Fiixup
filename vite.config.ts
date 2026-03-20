@@ -16,6 +16,14 @@ export default defineConfig({
   assetsInclude: ['**/*.svg', '**/*.csv'],
 
   build: {
-    cssCodeSplit: true, // ✅ IMPORTANT
-  }
+    cssCodeSplit: true,
+
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom'],
+        },
+      },
+    },
+  },
 })
