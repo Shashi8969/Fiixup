@@ -58,11 +58,12 @@ export function Blog() {
                 </h3>
                 <p className="text-gray-600 mb-4 line-clamp-3">{post.excerpt}</p>
                 <Link
-                  href={`/blog/${post.id}`}
-                  className="inline-flex items-center gap-2 text-blue-600 font-semibold hover:gap-3 transition-all"
-                >
-                  Read More <ArrowRight className="w-4 h-4" />
-                </Link>
+  href={`/blog/${post.id}`}
+  className="inline-flex items-center gap-2 text-blue-600 font-semibold hover:gap-3 transition-all"
+  aria-label={`Read full article: ${post.title}`}
+>
+  Read More <ArrowRight className="w-4 h-4" />
+</Link>
               </div>
             </article>
           ))}
